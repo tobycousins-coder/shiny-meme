@@ -68,9 +68,19 @@ limitations under the License.
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!--
+        Launched only by the transparent NativeActivity's native handoff
+        (start_launch_activity_and_finish), which runs in this same UID, so it must not be exported.
+        Exporting it let any installed app start it directly and feed attacker-controlled extras to
+        MainActivity.onCreate -> DuckDetector.captureLaunchEvidence(intent). On a direct launch the
+        NativeActivity's native early-detection never runs, so EarlyMount/VirtualizationPreloadStore
+        fall back to those intent extras and the Mount/Virtualization verdict can be spoofed or
+        suppressed. The in-process native bridge and the trusted NativeActivity->MainActivity intent
+        handoff are unaffected by exported="false".
+        -->
         <activity
             android:name=".MainActivity"
-            android:exported="true" />
+            android:exported="false" />
 
     </application>
 
