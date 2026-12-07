@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - claude/new-session-6n6q8z
+      - ccr-2639d2ab-plwer3
       - main
   workflow_dispatch:
 
